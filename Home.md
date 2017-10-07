@@ -97,6 +97,14 @@ This gives a normalisation where the value of the feature at the greatest distan
 
 The overall result of this normalisation is a 0 mean and all values within a distance of 1 from this mean.
 
+<p align="center">
+<img src="https://imgur.com/DvsaNU4" alt="derived_0 normalised">
+</p>
+
+<p align="center">
+<img src="https://imgur.com/ZFZKAR7" alt="fundamental_3 normalised">
+</p>
+
 **Label Normalisation**
 
 All label values in the 'y' column of the dataset are originally within the range [-0.01, +0.01]. These will always need to be normalised to the output range of whatever [activation function](#) is being used within the network.

@@ -105,6 +105,8 @@ The overall result of this normalisation is a 0 mean and all values within a dis
 <img src="https://imgur.com/ZFZKAR7.png" alt="fundamental_3 normalised">
 </p>
 
+(Show plots illustrating the mean being normalised to 0)
+
 **Label Normalisation**
 
 All label values in the 'y' column of the dataset are originally within the range [-0.01, +0.01]. These will always need to be normalised to the output range of whatever [activation function](#) is being used within the network.

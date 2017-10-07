@@ -82,9 +82,9 @@ In order to achieve this normalisation to 0 mean, my first choice was to use a Z
 <img src="http://mathurl.com/y9pw597o.png" alt="Z-Score Formula">
 </p>
 
-Z-Score Normalisation produces the 0 mean I desired, while also aligning the 1st standard deviation to the range [-1, 1]. However, I quickly realised that, due to some values in the dataset being so large (max value is 1.0e+18) and a great distance away from the 1st standard deviation, these values would then still take a substantial value when normalised with Z-Score.
+Z-Score Normalisation produces the 0 mean I desired, while also aligning the 1st standard deviation to the range [-1, +1]. However, I quickly realised that, due to some values in the dataset being so large (max value is 1.0e+18) and hence a great distance away from the 1st standard deviation, these values would then still take a substantial value when normalised with Z-Score (this value of 1.0e+18 gets normalised to 132). I decided to keep the entire dataset within the range [-1, +1]
 
-To combat these still very large values after Z-Score normalisation, I decided to keep the 0 mean normalisation, but not continue divide each value by the feature's standard deviation, and instead devised the following replacement:
+To combat these still very large values after Z-Score normalisation, I kept the 0 mean normalisation due to its benefits when dealing with the nulls, but not continue to divide each value by the feature's standard deviation, and instead devised the following replacement:
 
 * If the absolute value of the feature's maximum value is greater than that of the feature's minimum value, divide each value by the absolute value of feature's max
 * Otherwise, if the opposite is true, I divide it by the absolute value of the feature's min

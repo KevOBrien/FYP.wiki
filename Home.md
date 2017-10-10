@@ -105,7 +105,7 @@ The overall result of this normalisation is a 0 mean and all values within a dis
 <img src="https://imgur.com/ZFZKAR7.png" alt="fundamental_3 normalised">
 </p>
 
-(Show plots illustrating the mean being normalised to 0)
+**(Show plots illustrating the mean being normalised to 0)**
 
 **Label Normalisation**
 

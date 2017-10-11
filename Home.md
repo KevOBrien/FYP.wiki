@@ -125,6 +125,8 @@ Because the length of sequences being passed into the network is fixed and each 
 
 ## Masking
 
+(Masking yet to be implemented)
+
 ## Sorting Prior to Batching
 
 Due to the initial ordering of the dataset, there is somewhat randomness and no sorted structure in terms of IDs spanning over similar ranges of timestamps  lying adjacent to each other in the data. In order for me to create the most efficient and useful batches to pass into the network, I would need to reorder the data to maximise the number of IDs that exists per timestamp in the batches. In other words, I need to structure the dataset so that there is maximum overlaps in timestamps across adjacent IDs.

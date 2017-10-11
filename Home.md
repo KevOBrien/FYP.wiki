@@ -115,4 +115,24 @@ I originally chose to use the [ReLU activation function](#) which produces outpu
 
 # Batching
 
+Batching is a method of executing several forward passes of data in the network, calculating the error in predictions made for each, and hence the mean error across the batch of forward passes. Once the entire batch has been processed through the network, the mean error is then used in the [backpropagation](#) where gradient descent is used to tune the parameters within the network such that this loss is minimised, and the predictions converge in terms of accuracy. Each batch of my network will be across multiple IDs, with each of these spanning over the same sequence of timestamps.
+
+As a Recurrent Neural Network is [unrolled](#) into individual feed-forward networks, each sequence passed as input into my network must be of length equal to the number of time steps that my LSTM is unrolled into. In order to achieve this, the data must be batched into `batchSize` number of IDs spanning over `sequenceLength` number of continuous timestamps.
+
+## Padding
+
+Because the length of sequences being passed into the network is fixed and each batch spans over a fixed range of timestamps, any of these IDs which do not exist for any of these timestamps must have these missing timestamps padded with zeros. This means that if, for example, an ID exists over 115 timestamps (it has values for the 108 features for each of these 115 timestamps) and my network took in sequences of length 25, then this ID could be used in 4 batches were its features are passed in for all 25 timestamps in each, and then one final batch where its features for the 15 remaining timestamps are passed as the first 15 time steps into the graph, and the remaining 10 are then padded with arrays of 108 zeros, thus allowing for the input of shape (25, 108) per ID in the batch.
+
+## Masking
+
 ## Sorting Prior to Batching
+
+Due to the initial ordering of the dataset, there is somewhat randomness and no sorted structure in terms of IDs spanning over similar ranges of timestamps  lying adjacent to each other in the data. In order for me to create the most efficient and useful batches to pass into the network, I would need to reorder the data to maximise the number of IDs that exists per timestamp in the batches. In other words, I need to structure the dataset so that there is maximum overlaps in timestamps across adjacent IDs.
+
+My first thought on how to achieve this was to simply reorder the IDs in concordance to the length of their lifespan. Here is a visualisation of this sorting and batching technique:
+
+<p align="center">
+<img src="https://i.imgur.com/gEyaKpV.jpg" alt="BatchingSortedByLifespan">
+</p>
+
+In terms of adjacent IDs overlapping each other on the timestamps they exist for, this method of sorting works well for the IDs that the entire, or most, of the total number of timestamps. Unfortunately, for the IDs of shorter timestamps, this likelihood is far more sporadic, and in terms of the actual dataset being used, it is very likely that adjacent timestamps will not overlap at all given that there are 1813 timestamps in the portfolio, yet some IDs only exists for less than 20 of these.

@@ -135,4 +135,20 @@ My first thought on how to achieve this was to simply reorder the IDs in concord
 <img src="https://i.imgur.com/gEyaKpV.jpg" alt="BatchingSortedByLifespan">
 </p>
 
-In terms of adjacent IDs overlapping each other on the timestamps they exist for, this method of sorting works well for the IDs that the entire, or most, of the total number of timestamps. Unfortunately, for the IDs of shorter timestamps, this likelihood is far more sporadic, and in terms of the actual dataset being used, it is very likely that adjacent timestamps will not overlap at all given that there are 1813 timestamps in the portfolio, yet some IDs only exists for less than 20 of these.
+In terms of adjacent IDs overlapping each other on the timestamps they exist for, this method of sorting works well for the IDs that the entire, or most, of the total number of timestamps. Unfortunately, for the IDs of shorter timestamps, this likelihood is far more sporadic, and in terms of the actual dataset being used, it is very likely that adjacent timestamps will not overlap at all given that there are 1813 timestamps in the portfolio, yet some IDs only exists for less than 20 of these. In addition to this, the same issue means that for more padding is needed than could be necessary. The idea in terms of the diagram is to maximise the ratio of green squares to grey ones when creating batches.
+
+My next solution was to either sort the dataset in order of the timestamps that the ID enters the portfolio followed by the timestamp that it leaves the portfolio (IDstart, IDend), or else the opposite of (IDend, IDstart). I do not think that there is any way in which one of these sorting methods would benefit over the other Both of these methods are visualised below, and both in terms of the sample data in these images, as well as - more importantly - the actual data being used, there appears to be far less padding needed when sorting by ascending IDend and then by ascending IDstart.
+
+**Sorting by IDstart, IDend:**
+
+<p align="center">
+<img src="https://i.imgur.com/PMH57LS.jpg" alt="BatchingSortedByStart">
+</p>
+
+
+**Sorting by IDend, IDstart:**
+
+
+<p align="center">
+<img src="https://i.imgur.com/BXGe76k.jpg" alt="BatchingSortedByEnd">
+</p>

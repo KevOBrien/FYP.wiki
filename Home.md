@@ -125,7 +125,7 @@ Because the length of sequences being passed into the network is fixed and each 
 
 ## Masking
 
-(Masking yet to be implemented)
+**(Masking yet to be implemented)**
 
 ## Sorting Prior to Batching
 

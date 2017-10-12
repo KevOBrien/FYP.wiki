@@ -74,7 +74,7 @@ To facilitate my [batching algorithm](#batching), I had to re-order the dataset 
 
 **Feature Normalisation**
 
-Due to the large amount of null values in the dataset, I came to the conclusion that normalising all features to 0 mean would then allow me to fill in all null values with 0. My reasoning behind this was that, firstly the mean, variance, etc. of the data would remain unaffected, and secondly, when feeding the data through the network, all null values now set to 0 would force the internal matrix multiplications of these values also to equate to 0, thus not effecting the output. **(Is this the case???)**
+Due to the large amount of null values in the dataset, I came to the conclusion that normalising all features to 0 mean would then allow me to fill in all null values with 0. My reasoning behind this was that, firstly the mean, variance, etc. of the data would remain unaffected, and secondly, when feeding the data through the network, all null values now set to 0 would force the internal matrix multiplications of these values also to equate to 0, thus not effecting the output. **(This is not the case - masking needs to be implemented after padding)**
 
 In order to achieve this normalisation to 0 mean, my first choice was to use a Z-Score normalisation:
 

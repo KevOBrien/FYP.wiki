@@ -179,6 +179,6 @@ My next solution was to either sort the dataset in order of the timestamps that 
 
 
 <p align="center">
-<img src="https://i.imgur.com/IxXZ683.png" alt="SortedByOverlapRatio">
+<img src="https://i.imgur.com/X08OPH1.png" alt="SortedByOverlapRatio">
 </p>
 

@@ -168,7 +168,7 @@ My next solution was to either sort the dataset in order of the timestamps that 
 <img src="https://i.imgur.com/SU0nuVT.png" alt="SortedByFirstTimestamp">
 </p>
 
-**Sorting By IDend, IDstart:*
+**Sorting By IDend, IDstart:**
 
 <p align="center">
 <img src="https://i.imgur.com/N3w4lAG.png" alt="SortedByLastTimestamp">

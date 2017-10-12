@@ -165,13 +165,13 @@ My next solution was to either sort the dataset in order of the timestamps that 
 **Sorting By IDstart, IDend:**
 
 <p align="center">
-<img src="https://imgur.com/SU0nuVT" alt="SortedByFirstTimestamp">
+<img src="https://i.imgur.com/SU0nuVT.png" alt="SortedByFirstTimestamp">
 </p>
 
 **Sorting By IDend, IDstart:*
 
 <p align="center">
-<img src="https://imgur.com/N3w4lAG" alt="SortedByLastTimestamp">
+<img src="https://i.imgur.com/N3w4lAG.png" alt="SortedByLastTimestamp">
 </p>
 
 **Sorting By Overlap Ratio:**
@@ -179,6 +179,6 @@ My next solution was to either sort the dataset in order of the timestamps that 
 
 
 <p align="center">
-<img src="https://imgur.com/IxXZ683" alt="SortedByOverlapRatio">
+<img src="https://i.imgur.com/IxXZ683.png" alt="SortedByOverlapRatio">
 </p>
 

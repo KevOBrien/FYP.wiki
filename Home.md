@@ -154,3 +154,5 @@ My next solution was to either sort the dataset in order of the timestamps that 
 <p align="center">
 <img src="https://i.imgur.com/BXGe76k.jpg" alt="BatchingSortedByEnd">
 </p>
+
+### Results of Sorting Algorithms

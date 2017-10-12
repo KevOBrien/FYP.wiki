@@ -150,9 +150,35 @@ My next solution was to either sort the dataset in order of the timestamps that 
 
 **Sorting by IDend, IDstart:**
 
-
 <p align="center">
 <img src="https://i.imgur.com/BXGe76k.jpg" alt="BatchingSortedByEnd">
 </p>
 
 ### Results of Sorting Algorithms
+
+**Original Data:**
+
+<p align="center">
+<img src="https://i.imgur.com/SPFET1U.png" alt="OriginalData">
+</p>
+
+**Sorting By IDstart, IDend:**
+
+<p align="center">
+<img src="https://imgur.com/SU0nuVT" alt="SortedByFirstTimestamp">
+</p>
+
+**Sorting By IDend, IDstart:*
+
+<p align="center">
+<img src="https://imgur.com/N3w4lAG" alt="SortedByLastTimestamp">
+</p>
+
+**Sorting By Overlap Ratio:**
+**(Work in progress)**
+
+
+<p align="center">
+<img src="https://imgur.com/IxXZ683" alt="SortedByOverlapRatio">
+</p>
+

@@ -162,6 +162,12 @@ My next solution was to either sort the dataset in order of the timestamps that 
 <img src="https://i.imgur.com/m3hoR6E.png" alt="OriginalData">
 </p>
 
+**Sorting By Lifespan:**
+
+<p align="center">
+<img src="https://i.imgur.com/MBp7whn.png" alt="SortedByLifespan">
+</p>
+
 **Sorting By IDstart, IDend:**
 
 <p align="center">

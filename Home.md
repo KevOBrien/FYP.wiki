@@ -200,6 +200,7 @@ My next solution was to either sort the dataset in order of the timestamps that 
 - Batching Algo (before & after broken lifespans)
 - Sorting and batching with broken lifespans
 - Binning/discretisation attempts
+- Distribution of labels
 - Theory
     - Neural Networks
     - Backpropagation
@@ -218,3 +219,5 @@ My next solution was to either sort the dataset in order of the timestamps that 
     - Passing and resetting state between batches
     - Masking
     - Dropout
+- Evaluation
+    - Overfitting the mean

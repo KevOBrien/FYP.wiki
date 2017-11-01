@@ -76,7 +76,7 @@ To facilitate my [batching algorithm](#batching), I had to re-order the dataset 
 
 Due to the large amount of null values in the dataset, I came to the conclusion that normalising all features to 0 mean would then allow me to fill in all null values with 0. My reasoning behind this was that, firstly the mean, variance, etc. of the data would remain unaffected, and secondly, when feeding the data through the network, all null values now set to 0 would force the internal matrix multiplications of these values also to equate to 0, thus not effecting the output. However, when the bias is added at the output of a layer in the network, these values filled with 0 would now no longer be 0 and thus would produce an prediction different to the corresponding label of 0, thus providing an undesired error which would then be accounted for in the backpropagation and hence these errors would influence the backpropagation. To overcome this problem, I employed a technique known as [masking](#Masking).
 
-In order to achieve this normalisation to 0 mean, my first choice was to use a Z-Score normalisation:
+In order to achieve this described normalisation to 0 mean, my first choice was to use a Z-Score normalisation:
 
 <p align="center">
 <img src="http://mathurl.com/y9pw597o.png" alt="Z-Score Formula">

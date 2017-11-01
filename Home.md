@@ -130,9 +130,9 @@ I later realsied that there exists IDs in the dataset that do not only span a si
 
 Masking is a technique used to exclude any padded zeros added to input or label seuqences when making predictions and calculating the error and accuracy of these predictions.
 
-If the recurrent neural network takes in inputs of fixed size _m_ [0..(_m - 1_)], but an input sequence of length _n < m_ is being passed through the network, then elements _n + 1_ to _m - 1_ of the input and label sequences are padded with zeros. When this sequence is processed through the network, all matrix multiplications of the zero elements equate to zero, which is desired, but when a bias may be added to the output of a layer, this output may no longer be 0. This will then correspond to a prediction not equal to 0, thus creating an error due to the difference from the label 0 zero. This error effects the calculation of accuracy of the seuqences predictions, and even more crucially effects the backpropagation calculations, thus these padded zeros can influence the adjustments to the network's parameters when they should have no influence.
+If the recurrent neural network takes in inputs of fixed size _m_ [0..(_m - 1_)], but an input sequence of length _n < m_ is being passed through the network, then elements _n_ to _m - 1_ of the input and label sequences are padded with zeros. When this sequence is processed through the network, all matrix multiplications of the zero elements equate to zero, which is desired, but when a bias may be added to the output of a layer, this output may no longer be 0. This will then correspond to a prediction not equal to 0, thus creating an error due to the difference from the label 0 zero. This error effects the calculation of accuracy of the seuqences predictions, and even more crucially effects the backpropagation calculations, thus these padded zeros can influence the adjustments to the network's parameters when they should have no influence.
 
-To eliminate the influence of these padded zeros, the vector of _m_ predictions made by the network for a corresponding input sequence of length _n_ is multiplied by a mask vector _M<sup>T</sup>_. This vector
+To eliminate the influence of these padded zeros, the vector of _m_ predictions made by the network for a corresponding input sequence of length _n_ is multiplied by a mask vector _M<sup>T</sup>_. This vector consists of 1 in the leftmost _n - 1_ elements and 0 in the rest, thus all predicted values at elements _n_ to _m - 1_ are set to 0 and so an error of 0 is calculated against the labels padded with zeros for all elements after. Therefore, no error is calculated for these padded values and so they have no influence in [backpropagation](#backpropagation).
 
 ## Sorting Prior to Batching
 
@@ -144,7 +144,7 @@ My first thought on how to achieve this was to simply reorder the IDs in concord
 <img src="https://i.imgur.com/gEyaKpV.jpg" alt="BatchingSortedByLifespan">
 </p>
 
-In terms of adjacent IDs overlapping each other on the timestamps they exist for, this method of sorting works well for the IDs that the entire, or most, of the total number of timestamps. Unfortunately, for the IDs of shorter timestamps, this likelihood is far more sporadic, and in terms of the actual dataset being used, it is very likely that adjacent timestamps will not overlap at all given that there are 1813 timestamps in the portfolio, yet some IDs only exists for less than 20 of these. In addition to this, the same issue means that for more padding is needed than could be necessary. The idea in terms of the diagram is to maximise the ratio of green squares to grey ones when creating batches.
+In terms of adjacent IDs overlapping each other on the timestamps they exist for, this method of sorting works well for the IDs that span the entire, or most, of the total number of timestamps. Unfortunately, for the IDs of shorter lifespans, this likelihood is far more sporadic, and in terms of the actual dataset being used, it is very likely that adjacent timestamps will not overlap at all given that there are 1813 timestamps in the portfolio, yet some IDs only exists for less than 20 of these. In addition to this, the same issue means that far more padding is needed than could be necessary. The idea in terms of the diagram is to maximise the ratio of green squares to grey ones when creating batches.
 
 My next solution was to either sort the dataset in order of the timestamps that the ID enters the portfolio followed by the timestamp that it leaves the portfolio (IDstart, IDend), or else the opposite of (IDend, IDstart). I do not think that there is any way in which one of these sorting methods would benefit over the other Both of these methods are visualised below, and both in terms of the sample data in these images, as well as - more importantly - the actual data being used, there appears to be far less padding needed when sorting by ascending IDend and then by ascending IDstart.
 
@@ -196,6 +196,24 @@ My next solution was to either sort the dataset in order of the timestamps that 
 </p>
 
 **TO DO**
-- Activation Functions
-- Backpropagation
-- Unrolling a Recurrent Neural Network
+- Raw matrices
+- Batching Algo (before & after broken lifespans)
+- Sorting and batching with broken lifespans
+- Binning/discretisation attempts
+- Theory
+    - Neural Networks
+    - Backpropagation
+    - RNNs
+    - Unrolling a Recurrent Neural Network
+    - LSTMs
+    - TensorFlow
+- Model
+    - Script then OOP
+    - Initialising the graph
+    - Optimiser
+    - Activation functions
+    - Loss functions
+    - Accuracy calculation
+    - Multi-layer
+    - Passing and resetting state between batches
+    - Masking

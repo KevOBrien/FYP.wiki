@@ -128,7 +128,11 @@ I later realsied that there exists IDs in the dataset that do not only span a si
 
 ## Masking
 
-**(Masking yet to be implemented)**
+Masking is a technique used to exclude any padded zeros added to input or label seuqences when making predictions and calculating the error and accuracy of these predictions.
+
+If the recurrent neural network takes in inputs of fixed size _m_ [0..(_m - 1_)], but an input sequence of length _n < m_ is being passed through the network, then elements _n + 1_ to _m - 1_ of the input and label sequences are padded with zeros. When this sequence is processed through the network, all matrix multiplications of the zero elements equate to zero, which is desired, but when a bias may be added to the output of a layer, this output may no longer be 0. This will then correspond to a prediction not equal to 0, thus creating an error due to the difference from the label 0 zero. This error effects the calculation of accuracy of the seuqences predictions, and even more crucially effects the backpropagation calculations, thus these padded zeros can influence the adjustments to the network's parameters when they should have no influence.
+
+To eliminate the influence of these padded zeros, the vector of _m_ predictions made by the network for a corresponding input sequence of length _n_ is multiplied by a mask vector _M<sup>T</sup>_. This vector
 
 ## Sorting Prior to Batching
 

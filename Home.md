@@ -217,3 +217,4 @@ My next solution was to either sort the dataset in order of the timestamps that 
     - Multi-layer
     - Passing and resetting state between batches
     - Masking
+    - Dropout

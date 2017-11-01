@@ -6,7 +6,10 @@
     - [Sorting](#sorting)
     - [Normalisation](#normalisation)
 - [Batching](#batching)
+    - [Padding](#padding)
+    - [Masking](#masking)
     - [Sorting Prior to Batching](#sorting-prior-to-batching)
+    - [Results of Sorting Algorithms](#results-of-sorting-algorithms)
 
 # Data
 
@@ -74,7 +77,7 @@ To facilitate my [batching algorithm](#batching), I had to re-order the dataset 
 
 **Feature Normalisation**
 
-Due to the large amount of null values in the dataset, I came to the conclusion that normalising all features to 0 mean would then allow me to fill in all null values with 0. My reasoning behind this was that, firstly the mean, variance, etc. of the data would remain unaffected, and secondly, when feeding the data through the network, all null values now set to 0 would force the internal matrix multiplications of these values also to equate to 0, thus not effecting the output. However, when the bias is added at the output of a layer in the network, these values filled with 0 would now no longer be 0 and thus would produce an prediction different to the corresponding label of 0, thus providing an undesired error which would then be accounted for in the backpropagation and hence these errors would influence the backpropagation. To overcome this problem, I employed a technique known as [masking](#Masking).
+Due to the large amount of null values in the dataset, I came to the conclusion that normalising all features to 0 mean would then allow me to fill in all null values with 0. My reasoning behind this was that, firstly the mean, variance, etc. of the data would remain unaffected, and secondly, when feeding the data through the network, all null values now set to 0 would force the internal matrix multiplications of these values also to equate to 0, thus not effecting the output. However, when the bias is added at the output of a layer in the network, these values filled with 0 would now no longer be 0 and thus would produce an prediction different to the corresponding label of 0, thus providing an undesired error which would then be accounted for in the backpropagation and hence these errors would influence the backpropagation. To overcome this problem, I employed a technique known as [masking](#masking).
 
 In order to achieve this described normalisation to 0 mean, my first choice was to use a Z-Score normalisation:
 
@@ -104,8 +107,6 @@ The overall result of this normalisation is a 0 mean and all values within a dis
 <p align="center">
 <img src="https://imgur.com/ZFZKAR7.png" alt="fundamental_3 normalised">
 </p>
-
-**(Show plots illustrating the mean being normalised to 0)**
 
 **Label Normalisation**
 
@@ -187,4 +188,3 @@ My next solution was to either sort the dataset in order of the timestamps that 
 <p align="center">
 <img src="https://i.imgur.com/fLQtO8L.png" alt="SortedByOverlapRatio">
 </p>
-

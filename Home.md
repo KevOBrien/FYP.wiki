@@ -176,9 +176,9 @@ Below is the spread of the IDs lifespans in the original ordering of the data, w
 <img src="https://i.imgur.com/m3hoR6E.png" alt="OriginalData">
 </p>
 
-Next was my initial basic solution to simply reorder the IDs in ascending order of their total lifespan, as shown here.
-
 **Sorting By Lifespan:**
+
+Next was my initial basic solution to simply reorder the IDs in ascending order of their total lifespan, as shown here. Evidently, this worked well for the IDs spanning all or the majority of the timespans, but for IDs of shorter timespans, this method is very poor as it does not take into account the period within the time series that each ID exists for. An ID could exist for the first 10 timestamps in the portfolio, and another could exists just for the last 10 and these two IDs would be grouped together, despite the fact that they are as far away as possible from each other when considering overlaps.
 
 <p align="center">
 <img src="https://i.imgur.com/MBp7whn.png" alt="SortedByLifespan">

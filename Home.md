@@ -6,7 +6,7 @@
     - [Sorting](#sorting)
     - [Normalisation](#normalisation)
 - [Batching](#batching)
-    - [Raw Matrices](#raw-matrices)
+    - [Raw 3-Dimensional Data Arrays](#raw-3-dimensional-data-arrays)
     - [Sorting Prior to Batching](#sorting-prior-to-batching)
     - [Results of Sorting Algorithms](#results-of-sorting-algorithms)
     - [Padding](#padding)

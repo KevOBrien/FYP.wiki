@@ -6,10 +6,10 @@
     - [Sorting](#sorting)
     - [Normalisation](#normalisation)
 - [Batching](#batching)
-    - [Padding](#padding)
-    - [Masking](#masking)
     - [Sorting Prior to Batching](#sorting-prior-to-batching)
     - [Results of Sorting Algorithms](#results-of-sorting-algorithms)
+    - [Padding](#padding)
+    - [Masking](#masking)
 
 # Data
 
@@ -120,20 +120,6 @@ Batching is a method of executing several forward passes of data in the network,
 
 As a Recurrent Neural Network is [unrolled](#unrolling-a-recurrent-neural-network) into individual feed-forward networks, each sequence passed as input into my network must be of length equal to the number of time steps that my LSTM is unrolled into. In order to achieve this, the data must be batched into `batchSize` number of IDs spanning over `sequenceLength` number of continuous timestamps. This is implemented by [padding](#padding) my inputs and labels before they are fed into the network.
 
-## Padding
-
-Because the width of my network, and hence the length of sequences being passed into it, is fixed and each batch spans over a fixed range of timestamps, any of these IDs which do not exist for any of these timestamps must have these missing timestamps padded with zeros. This means that if, for example, an ID exists over 115 timestamps (it has values for the 108 features for each of these 115 timestamps) and my network took in sequences of length 25, then this ID could be used in 4 batches were its features are passed in for all 25 timestamps in each, and then one final batch where its features for the 15 remaining timestamps are passed as the first 15 time steps into the network, and the remaining 10 are then padded with arrays of 108 zeros, thus allowing for the input of shape (25, 108) per ID in the batch.
-
-I later realsied that there exists IDs in the dataset that do not only span a single, continuous range of timestamps, but instead it is possible for IDs to enter and exit the portfolio at any timestamp, more than once - although this is quite rare. In other words, a sequence of length 25 could have data for the first 10 timestamps, no data for the next 5, and data for the last 10, so there would be a gap of no data in the middle of the sequence. Because the data is a time-series and hence the input and label data at each timestamp are influenced by the preceeding timestamps, padding with zeros in the middle of a sequence would cause problems when making predictions and calculating their errors. I overcame this problem by altering my [batching algorithm](#batching-algorithm).
-
-## Masking
-
-Masking is a technique used to exclude any padded zeros added to input or label seuqences when making predictions and calculating the error and accuracy of these predictions.
-
-If the recurrent neural network takes in inputs of fixed size _m_ [0..(_m - 1_)], but an input sequence of length _n < m_ is being passed through the network, then elements _n_ to _m - 1_ of the input and label sequences are padded with zeros. When this sequence is processed through the network, all matrix multiplications of the zero elements equate to zero, which is desired, but when a bias may be added to the output of a layer, this output may no longer be 0. This will then correspond to a prediction not equal to 0, thus creating an error due to the difference from the label 0 zero. This error effects the calculation of accuracy of the seuqences predictions, and even more crucially effects the backpropagation calculations, thus these padded zeros can influence the adjustments to the network's parameters when they should have no influence.
-
-To eliminate the influence of these padded zeros, the vector of _m_ predictions made by the network for a corresponding input sequence of length _n_ is multiplied by a mask vector _M<sup>T</sup>_. This vector consists of 1 in the leftmost _n - 1_ elements and 0 in the rest, thus all predicted values at elements _n_ to _m - 1_ are set to 0 and so an error of 0 is calculated against the labels padded with zeros for all elements after. Therefore, no error is calculated for these padded values and so they have no influence in [backpropagation](#backpropagation).
-
 ## Sorting Prior to Batching
 
 Due to the initial ordering of the dataset, there is somewhat randomness and no sorted structure in terms of IDs spanning over similar ranges of timestamps  lying adjacent to each other in the data. In order for me to create the most efficient and useful batches to pass into the network, I would need to reorder the data to maximise the number of IDs that exists per timestamp in the batches. In other words, I need to structure the dataset so that there is maximum overlaps in timestamps across adjacent IDs.
@@ -194,6 +180,21 @@ My next solution was to either sort the dataset in order of the timestamps that 
 <p align="center">
 <img src="https://i.imgur.com/fLQtO8L.png" alt="SortedByOverlapRatio">
 </p>
+
+## Padding
+
+Because the width of my network, and hence the length of sequences being passed into it, is fixed and each batch spans over a fixed range of timestamps, any of these IDs which do not exist for any of these timestamps must have these missing timestamps padded with zeros. This means that if, for example, an ID exists over 115 timestamps (it has values for the 108 features for each of these 115 timestamps) and my network took in sequences of length 25, then this ID could be used in 4 batches were its features are passed in for all 25 timestamps in each, and then one final batch where its features for the 15 remaining timestamps are passed as the first 15 time steps into the network, and the remaining 10 are then padded with arrays of 108 zeros, thus allowing for the input of shape (25, 108) per ID in the batch.
+
+I later realsied that there exists IDs in the dataset that do not only span a single, continuous range of timestamps, but instead it is possible for IDs to enter and exit the portfolio at any timestamp, more than once - although this is quite rare. In other words, a sequence of length 25 could have data for the first 10 timestamps, no data for the next 5, and data for the last 10, so there would be a gap of no data in the middle of the sequence. Because the data is a time-series and hence the input and label data at each timestamp are influenced by the preceeding timestamps, padding with zeros in the middle of a sequence would cause problems when making predictions and calculating their errors. I overcame this problem by altering my [batching algorithm](#batching-algorithm).
+
+## Masking
+
+Masking is a technique used to exclude any padded zeros added to input or label seuqences when making predictions and calculating the error and accuracy of these predictions.
+
+If the recurrent neural network takes in inputs of fixed size _m_ [0..(_m - 1_)], but an input sequence of length _n < m_ is being passed through the network, then elements _n_ to _m - 1_ of the input and label sequences are padded with zeros. When this sequence is processed through the network, all matrix multiplications of the zero elements equate to zero, which is desired, but when a bias may be added to the output of a layer, this output may no longer be 0. This will then correspond to a prediction not equal to 0, thus creating an error due to the difference from the label 0 zero. This error effects the calculation of accuracy of the seuqences predictions, and even more crucially effects the backpropagation calculations, thus these padded zeros can influence the adjustments to the network's parameters when they should have no influence.
+
+To eliminate the influence of these padded zeros, the vector of _m_ predictions made by the network for a corresponding input sequence of length _n_ is multiplied by a mask vector _M<sup>T</sup>_. This vector consists of 1 in the leftmost _n - 1_ elements and 0 in the rest, thus all predicted values at elements _n_ to _m - 1_ are set to 0 and so an error of 0 is calculated against the labels padded with zeros for all elements after. Therefore, no error is calculated for these padded values and so they have no influence in [backpropagation](#backpropagation).
+
 
 **TO DO**
 - Raw matrices

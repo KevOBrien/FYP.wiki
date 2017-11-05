@@ -5,10 +5,12 @@
     - [Dealing With Nulls](#dealing-with-nulls)
     - [Sorting](#sorting)
     - [Normalisation](#normalisation)
+    - [Discretisation](#discretisation)
 - [Batching](#batching)
     - [Raw 3-Dimensional Data Arrays](#raw-3-dimensional-data-arrays)
     - [Sorting Prior to Batching](#sorting-prior-to-batching)
     - [Results of Sorting Algorithms](#results-of-sorting-algorithms)
+    - [Batching Algorithm](#batching-algorithm)
     - [Padding](#padding)
     - [Masking](#masking)
 
@@ -115,6 +117,10 @@ All label values in the 'y' column of the dataset are originally within the rang
 
 I originally chose to use the [ReLU activation function](#) which produces output in the range [0, inf], and so I normalised the labels to the range [0, 1] so that my network would learn to improve its predictions output from the ReLU activations of range [0, inf] to valid predictions in the range [0, 1]. I later instead created my own [variant of the ReLU activiation](#) function which limits the predictions to the range [0, 1].
 
+### Discretisation
+
+*TO DO*
+
 # Batching
 
 Batching is a method of executing several forward passes of data in the network, calculating the error in predictions made for each, and hence the mean error across the batch of forward passes. Once the entire batch has been processed through the network, the mean error is then used in the [backpropagation](#backpropagation) where gradient descent is used to tune the parameters within the network such that this loss is minimised, and the predictions converge in terms of accuracy. Each batch of my network will be across multiple IDs, with each of these spanning over the same sequence of timestamps.
@@ -191,6 +197,8 @@ My next solution was to either sort the dataset in order of the timestamps that 
 <p align="center">
 <img src="https://i.imgur.com/fLQtO8L.png" alt="SortedByOverlapRatio">
 </p>
+
+## Batching Algorithm
 
 ## Padding
 

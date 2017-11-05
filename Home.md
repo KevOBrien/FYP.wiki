@@ -129,7 +129,7 @@ I also created a dictionary to assist with the indexing of these 3-D arrays. Thi
 
 To give an example:
 
-If `IDs = [0, 1, 4, 5, 6, 7, ...]`, then ID 6 has index 4 and if `ID_TS_dict[IDs[4]]` returned the list `[0, 1, 2, 3, 4, 5, 56, 57, 58, ...]` then this list is all the timestamps for which ID 6 has features for - timestamp 57 is the 8th timestamp that ID 6 exists for (index 7). Thus, I know that `inputMatrix[4][7]' would return the 108 features that belong to ID 6 at timestamp 57.
+If `IDs = [0, 1, 4, 5, 6, 7, ...]`, then ID 6 has index 4 and if `ID_TS_dict[IDs[4]]` returned the list `[0, 1, 2, 3, 4, 5, 56, 57, 58, ...]` then this list is all the timestamps for which ID 6 has features for - timestamp 57 is the 8th timestamp (index 7) that ID 6 exists for. Thus, I know that `inputMatrix[4][7]' would return the 108 features that belong to ID 6 at timestamp 57.
 
 ## Sorting Prior to Batching
 

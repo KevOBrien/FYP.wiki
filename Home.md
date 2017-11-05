@@ -166,11 +166,17 @@ My next solution was to either sort the dataset in order of the timestamps that 
 
 ### Results of Sorting Algorithms
 
+The visualisations below show the timespsans that each ID exists over. The x-axis contains the 1813 timestamps and the y-axis contains the 1424 IDs. A light blue plot at point (i, j) means that ID j has features at timestamp i. Therfore, each horizontal strip of light blue plots corresponds the lifespan of a given ID within the total range of timestamps in the dataset. In terms of finding an optimal sorting approach in terms of efficient batching, a simple way to think of the objective here would be to maximise the overlap of light blue strips between adjacent IDsm or to collect the light blue areas into the largest clusters as possible.
+
 **Original Data:**
+
+Below is the spread of the IDs lifespans in the original ordering of the data, with the IDs being sorted ascendingly.
 
 <p align="center">
 <img src="https://i.imgur.com/m3hoR6E.png" alt="OriginalData">
 </p>
+
+Next was my initial basic solution to simply reorder the IDs in ascending order of their total lifespan, as shown here.
 
 **Sorting By Lifespan:**
 

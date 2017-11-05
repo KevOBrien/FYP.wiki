@@ -6,6 +6,7 @@
     - [Sorting](#sorting)
     - [Normalisation](#normalisation)
 - [Batching](#batching)
+    - [Raw Matrices](#raw-matrices)
     - [Sorting Prior to Batching](#sorting-prior-to-batching)
     - [Results of Sorting Algorithms](#results-of-sorting-algorithms)
     - [Padding](#padding)
@@ -119,6 +120,10 @@ I originally chose to use the [ReLU activation function](#) which produces outpu
 Batching is a method of executing several forward passes of data in the network, calculating the error in predictions made for each, and hence the mean error across the batch of forward passes. Once the entire batch has been processed through the network, the mean error is then used in the [backpropagation](#backpropagation) where gradient descent is used to tune the parameters within the network such that this loss is minimised, and the predictions converge in terms of accuracy. Each batch of my network will be across multiple IDs, with each of these spanning over the same sequence of timestamps.
 
 As a Recurrent Neural Network is [unrolled](#unrolling-a-recurrent-neural-network) into individual feed-forward networks, each sequence passed as input into my network must be of length equal to the number of time steps that my LSTM is unrolled into. In order to achieve this, the data must be batched into `batchSize` number of IDs spanning over `sequenceLength` number of continuous timestamps. This is implemented by [padding](#padding) my inputs and labels before they are fed into the network.
+
+## Raw 3-Dimensional Data Arrays
+
+Since I imported the data into a Pandas DataFrame, it is in the form of a 2-dimensional table. This 2-D format is very impractical when it comes to attempting to segregate and batch the data, and pass it into a Neural Network. To better structure my data, I created two 3-Dimensional arrays, one for input and one for labels, which are simply a refactoring and reshaping of the original DataFrame. The input array, `inputMatrix` has the shape (1424, ?, 108) with the 1st dimension corresponding to each of the 1424 IDs, the second dimension having varying lengths per ID as it correspdonds to (in order) the timestamps that this ID exists for, and the 3rd dimension corresponds to the 108 features. Thus, each element of the 3-D array corresponds to the value of a given feature, at a given timestamp for a given ID. The label 3-Dimensional array, `labelMatrix`, holds an equivalent format but with the 3rd dimension having length 1, corresponding to the label, or y-value, for that ID at that timestamp.
 
 ## Sorting Prior to Batching
 

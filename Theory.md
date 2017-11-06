@@ -1,0 +1,9 @@
+    - Neural Networks
+    - Backpropagation
+    - RNNs
+    - Unrolling a Recurrent Neural Network
+    - LSTMs
+    - Resetting the State
+    - TensorFlow
+    - Batching
+        - Training, Validation, and Testing Sets

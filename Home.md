@@ -210,7 +210,7 @@ This sorting method is identical to the previous, except that the timestamp that
 
 ## Batching Algorithm
 
-The last task to be carried out by `DataWorker.py` with regards to preparing the data before being passed into the network is to batch the data for each passthrough of the network. The algorithm I devised to do so is within the `generateBatch()` function. This function takes in three parameters - `IDpointer`, `TSpointer` and a boolean `isTraining`. The two pointers keep track of where in the dataset the current batch is to be taken from. The boolean flag outlines whether or not the data for a given batch is to be taken from the training or testing sets.
+The last task to be carried out by `DataWorker.py` with regards to preparing the data before being passed into the network is to batch the data for each passthrough of the network. The algorithm I devised to do so is within the `generateBatch()` function. This function takes in three parameters - `IDpointer`, `TSpointer` and a boolean `isTraining`. The two pointers keep track of where in the dataset the current batch is to be taken from and are returned from the function to be used iteratively in the next batch. The boolean flag outlines whether or not the data for a given batch is to be taken from the training or testing sets.
 
 The algorithm progresses as so:
 

@@ -122,7 +122,7 @@ I originally chose to use the [ReLU activation function](#) which produces outpu
 
 Batching is a method of executing several forward passes of data in the network, calculating the error in predictions made for each, and hence the mean error across the batch of forward passes. Once the entire batch has been processed through the network, the mean error is then used in the [backpropagation](#backpropagation) where gradient descent is used to tune the parameters within the network such that this loss is minimised, and the predictions converge in terms of accuracy. Each batch of my network will be across multiple IDs, with each of these spanning over the same sequence of timestamps.
 
-As a Recurrent Neural Network is [unrolled](#unrolling-a-recurrent-neural-network) into individual feed-forward networks, each sequence passed as input into my network must be of length equal to the number of time steps that my LSTM is unrolled into. In order to achieve this, the data must be batched into `batchSize` number of IDs spanning over `sequenceLength` number of continuous timestamps. This is implemented by [padding](#padding) my inputs and labels before they are fed into the network.
+As a Recurrent Neural Network is [unrolled](Theory#unrolling-a-recurrent-neural-network) into individual feed-forward networks, each sequence passed as input into my network must be of length equal to the number of time steps that my LSTM is unrolled into. In order to achieve this, the data must be batched into `batchSize` number of IDs spanning over `sequenceLength` number of continuous timestamps. This is implemented by [padding](#padding) my inputs and labels before they are fed into the network.
 
 ## Raw 3-Dimensional Data Arrays
 

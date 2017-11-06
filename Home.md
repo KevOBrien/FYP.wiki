@@ -1,5 +1,6 @@
 ### Contents
 - [Theory](Theory#)
+  - [Test](Theory#test)
 
 - [Data](Data#)
   - [Raw Dataset](Data#raw-dataset)
@@ -17,4 +18,7 @@
     - [Masking](Data#masking)
 
 - [Model](Model#)
+  - [Test](Model#test)
+
 - [Evaluation](Evaluation#)
+  - [Test](Evaluation#test)

@@ -234,7 +234,7 @@ Because the width of my network, and hence the length of sequences being passed 
 
 I later realsied that there exists IDs in the dataset that do not only span a single, continuous range of timestamps, but instead it is possible for IDs to enter and exit the portfolio at any timestamp, more than once - although this is quite rare. In other words, a sequence of length 25 could have data for the first 10 timestamps, no data for the next 5, and data for the last 10, so there would be a gap of no data in the middle of the sequence. Because the data is a time-series and hence the input and label data at each timestamp are influenced by the preceeding timestamps, padding with zeros in the middle of a sequence would cause problems when making predictions and calculating their errors. I overcame this problem by altering my [batching algorithm](#batching-algorithm).
 
-## Masking
+## Masking (Move to model)
 
 Masking is a technique used to exclude any padded zeros added to input or label seuqences when making predictions and calculating the error and accuracy of these predictions.
 

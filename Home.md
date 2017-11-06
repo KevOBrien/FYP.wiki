@@ -18,7 +18,11 @@
     - [Masking](Data#masking)
 
 - [Model](Model#)
-  - [Test](Model#test)
+  - [Creating the TensorFlow Graph in a Scritping Fashion](Model#creating-the-tensorflow-graph-in-a-scritping-fashion)
+  - [Creating the TensorFlow Graph in an OOP Fashion](Model#creating-the-tensorflow-graph-in-an-oop-fashion)
+    - [Initialising the Model](Model#initialising-the-model)
+    - [Executing the Model](Model#executing-the-model)
+  - [Masking](Model#masking)
 
 - [Evaluation](Evaluation#)
   - [Test](Evaluation#test)

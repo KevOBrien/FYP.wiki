@@ -148,24 +148,24 @@ In terms of adjacent IDs overlapping each other on the timestamps they exist for
 
 My next solution was to either sort the dataset in order of the timestamps that the ID enters the portfolio followed by the timestamp that it leaves the portfolio (IDstart, IDend), or else the opposite of (IDend, IDstart). I do not think that there is any way in which one of these sorting methods would benefit over the other Both of these methods are visualised below, and both in terms of the sample data in these images, as well as - more importantly - the actual data being used, there appears to be far less padding needed when sorting by ascending IDend and then by ascending IDstart.
 
-**Sorting by IDstart, IDend:**
+### Sorting by IDstart, IDend:
 
 <p align="center">
 <img src="https://i.imgur.com/PMH57LS.jpg" alt="BatchingSortedByStart">
 </p>
 
 
-**Sorting by IDend, IDstart:**
+### Sorting by IDend, IDstart:
 
 <p align="center">
 <img src="https://i.imgur.com/BXGe76k.jpg" alt="BatchingSortedByEnd">
 </p>
 
-### Results of Sorting Algorithms
+## Results of Sorting Algorithms
 
 The visualisations below show the timespsans that each ID exists over. The x-axis contains the 1813 timestamps and the y-axis contains the 1424 IDs. A light blue plot at point (i, j) means that ID j has features at timestamp i. Therfore, each horizontal strip of light blue plots corresponds the lifespan of a given ID within the total range of timestamps in the dataset. In terms of finding an optimal sorting approach in terms of efficient batching, a simple way to think of the objective here would be to maximise the overlap of light blue strips between adjacent IDsm or to collect the light blue areas into the largest clusters as possible.
 
-**Original Data:**
+### Original Data:
 
 Below is the spread of the IDs lifespans in the original ordering of the data, with the IDs being sorted ascendingly. At the time of first implementing these algorithms, I was unaware that IDs in the dataset may enter and exit the portfolio more than once. This means that some IDs may have "broken lifepsans" - i.e. they don't span a single, continuous range of timestamps.
 
@@ -173,7 +173,7 @@ Below is the spread of the IDs lifespans in the original ordering of the data, w
 <img src="https://i.imgur.com/m3hoR6E.png" alt="OriginalData">
 </p>
 
-**Sorting By Lifespan:**
+### Sorting By Lifespan:
 
 Next was my initial basic solution to simply reorder the IDs in ascending order of their total lifespan, as shown here. Evidently, this worked well for the IDs spanning all or the majority of the timespans, but for IDs of shorter timespans, this method is very poor as it does not take into account the period within the time series that each ID exists for. An ID could exist for the first 10 timestamps in the portfolio, and another could exists just for the last 10 and these two IDs would be grouped together, despite the fact that they are as far away as possible from each other when considering overlaps. As I had also not yet realised that IDs could have broken lifepsans when using this algorithm, the fact that this turned out to be true further reduces its efficiency.
 
@@ -181,7 +181,7 @@ Next was my initial basic solution to simply reorder the IDs in ascending order 
 <img src="https://i.imgur.com/MBp7whn.png" alt="SortedByLifespan">
 </p>
 
-**Sorting By IDstart, IDend:**
+### Sorting By IDstart, IDend:
 
 I shortly came up with a better algorithm with regards to maximising the overlaps of lefespans between adjacent IDs in the dataset. In this visualisation, I have ordered the IDs by the timestamp at which they first enter the portfolio, and then also by the timestamp that they exit the portfolio. This creates the left to right downwards diagonal trend that is so evident here. This visualisation also clearly illustrates the possibility for an ID to have a broken lifespan as shown in the spike of dark colour towards the top of the dataset. One would intuitively think that this ID should be sorted and placed slightly higher in the ordering, but upon closer examination, there is a single light blue dot towards the right of this spike, and hence the second sorting criteria of `IDend` places it correctly as is.
 
@@ -189,7 +189,7 @@ I shortly came up with a better algorithm with regards to maximising the overlap
 <img src="https://i.imgur.com/aTg06rp.png" alt="SortedByFirstTimestamp">
 </p>
 
-**Sorting By IDend, IDstart:**
+### Sorting By IDend, IDstart:
 
 This sorting method is identical to the previous, except that the timestamp that the ID leaves the portfolio is considered in sorting firstly, and then the timestamp at which it entered. I do not think that either algorithm benefits over the other in general, but for this specific dataset, this variant does seem to produce ever so slightly improved clustering of ID lifespans.
 
@@ -197,7 +197,8 @@ This sorting method is identical to the previous, except that the timestamp that
 <img src="https://i.imgur.com/wJO0IiX.png" alt="SortedByLastTimestamp">
 </p>
 
-**Sorting By Overlap Ratio:**
+### Sorting By Overlap Ratio:
+
 **(Work in progress)**
 
 

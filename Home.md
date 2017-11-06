@@ -170,7 +170,7 @@ The visualisations below show the timespsans that each ID exists over. The x-axi
 
 **Original Data:**
 
-Below is the spread of the IDs lifespans in the original ordering of the data, with the IDs being sorted ascendingly.
+Below is the spread of the IDs lifespans in the original ordering of the data, with the IDs being sorted ascendingly. At the time of first implementing these algorithms, I was unaware that IDs in the dataset may enter and exit the portfolio more than once. This means that some IDs may have "broken lifepsans" - i.e. they don't span a single, continuous range of timestamps.
 
 <p align="center">
 <img src="https://i.imgur.com/m3hoR6E.png" alt="OriginalData">
@@ -178,7 +178,7 @@ Below is the spread of the IDs lifespans in the original ordering of the data, w
 
 **Sorting By Lifespan:**
 
-Next was my initial basic solution to simply reorder the IDs in ascending order of their total lifespan, as shown here. Evidently, this worked well for the IDs spanning all or the majority of the timespans, but for IDs of shorter timespans, this method is very poor as it does not take into account the period within the time series that each ID exists for. An ID could exist for the first 10 timestamps in the portfolio, and another could exists just for the last 10 and these two IDs would be grouped together, despite the fact that they are as far away as possible from each other when considering overlaps.
+Next was my initial basic solution to simply reorder the IDs in ascending order of their total lifespan, as shown here. Evidently, this worked well for the IDs spanning all or the majority of the timespans, but for IDs of shorter timespans, this method is very poor as it does not take into account the period within the time series that each ID exists for. An ID could exist for the first 10 timestamps in the portfolio, and another could exists just for the last 10 and these two IDs would be grouped together, despite the fact that they are as far away as possible from each other when considering overlaps. As I had also not yet realised that IDs could have broken lifepsans when using this algorithm, the fact that this turned out to be true further reduces its efficiency.
 
 <p align="center">
 <img src="https://i.imgur.com/MBp7whn.png" alt="SortedByLifespan">
@@ -186,11 +186,15 @@ Next was my initial basic solution to simply reorder the IDs in ascending order 
 
 **Sorting By IDstart, IDend:**
 
+I shortly came up with a better algorithm with regards to maximising the overlaps of lefespans between adjacent IDs in the dataset. In this visualisation, I have ordered the IDs by the timestamp at which they first enter the portfolio, and then also by the timestamp that they exit the portfolio. This creates the left to right downwards diagonal trend that is so evident here. This visualisation also clearly illustrates the possibility for an ID to have a broken lifespan as shown in the spike of dark colour towards the top of the dataset. One would intuitively think that this ID should be sorted and placed slightly higher in the ordering, but upon closer examination, there is a single light blue dot towards the right of this spike, and hence the second sorting criteria of `IDend` places it correctly as is.
+
 <p align="center">
 <img src="https://i.imgur.com/aTg06rp.png" alt="SortedByFirstTimestamp">
 </p>
 
 **Sorting By IDend, IDstart:**
+
+This sorting method is identical to the previous, except that the timestamp that the ID leaves the portfolio is considered in sorting firstly, and then the timestamp at which it entered. I do not think that either algorithm benefits over the other in general, but for this specific dataset, this variant does seem to produce ever so slightly improved clustering of ID lifespans.
 
 <p align="center">
 <img src="https://i.imgur.com/wJO0IiX.png" alt="SortedByLastTimestamp">

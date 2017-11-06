@@ -1,22 +1,19 @@
 ### Contents
-- [Data](#data)
-  - [Raw Dataset](#raw-dataset)
-  - [Pre-Processing](#pre-processing)
-    - [Dealing With Nulls](#dealing-with-nulls)
-    - [Sorting](#sorting)
-    - [Normalisation](#normalisation)
-    - [Discretisation](#discretisation)
+- [Raw Dataset](#raw-dataset)
+- [Pre-Processing](#pre-processing)
+  - [Dealing With Nulls](#dealing-with-nulls)
+  - [Sorting](#sorting)
+  - [Normalisation](#normalisation)
+  - [Discretisation](#discretisation)
 - [Batching](#batching)
-    - [Raw 3-Dimensional Data Arrays](#raw-3-dimensional-data-arrays)
-    - [Sorting Prior to Batching](#sorting-prior-to-batching)
-    - [Results of Sorting Algorithms](#results-of-sorting-algorithms)
-    - [Batching Algorithm](#batching-algorithm)
-    - [Padding](#padding)
-    - [Masking](#masking)
+  - [Raw 3-Dimensional Data Arrays](#raw-3-dimensional-data-arrays)
+  - [Sorting Prior to Batching](#sorting-prior-to-batching)
+  - [Results of Sorting Algorithms](#results-of-sorting-algorithms)
+  - [Batching Algorithm](#batching-algorithm)
+  - [Padding](#padding)
+  - [Masking](#masking)
 
-# Data
-
-## Raw Dataset
+# Raw Dataset
 
 * 1,710,756 rows x 111 columns
 * Financial portfolio of 1424 financial instrument IDs and 1813 timestamps
@@ -42,15 +39,15 @@
 | ... | ... |...|...|...|...|...|...|...|...|...|...|...|...|...|
 
 
-## Pre-Processing
+# Pre-Processing
 
-### Dealing With Nulls
+## Dealing With Nulls
 
 Initially, in order to create the most simple Neural Network possible, I decided to simply fill in all null values with the mean value of its column, thus preventing the network from attempting to make calculations with nulls and crashing execution.
 
 This filling of nulls with the mean soon changed to filling them with the value of 0 for reasons outlined when it came to [normalising the data](#normalisation).
 
-### Sorting
+## Sorting
 
 To facilitate my [batching algorithm](#batching), I had to re-order the dataset by grouping by ID and then sorting them by ID exit, ID entry, timestamp giving the following structure:
 
@@ -76,9 +73,9 @@ To facilitate my [batching algorithm](#batching), I had to re-order the dataset 
 | 430 | 5 | ... |
 | ... | ... | ... |
 
-### Normalisation
+## Normalisation
 
-**Feature Normalisation**
+### Feature Normalisation
 
 Due to the large amount of null values in the dataset, I came to the conclusion that normalising all features to 0 mean would then allow me to fill in all null values with 0. My reasoning behind this was that, firstly the mean, variance, etc. of the data would remain unaffected, and secondly, when feeding the data through the network, all null values now set to 0 would force the internal matrix multiplications of these values also to equate to 0, thus not effecting the output. However, when the bias is added at the output of a layer in the network, these values filled with 0 would now no longer be 0 and thus would produce an prediction different to the corresponding label of 0, thus providing an undesired error which would then be accounted for in the backpropagation and hence these errors would influence the backpropagation. To overcome this problem, I employed a technique known as [masking](#masking).
 
@@ -111,13 +108,13 @@ The overall result of this normalisation is a 0 mean and all values within a dis
 <img src="https://imgur.com/ZFZKAR7.png" alt="fundamental_3 normalised">
 </p>
 
-**Label Normalisation**
+### Label Normalisation
 
 All label values in the 'y' column of the dataset are originally within the range [-0.01, +0.01]. These will always need to be normalised to the output range of whatever [activation function](#) is being used within the network.
 
 I originally chose to use the [ReLU activation function](#) which produces output in the range [0, inf], and so I normalised the labels to the range [0, 1] so that my network would learn to improve its predictions output from the ReLU activations of range [0, inf] to valid predictions in the range [0, 1]. I later instead created my own [variant of the ReLU activiation](#) function which limits the predictions to the range [0, 1].
 
-### Discretisation
+## Discretisation
 
 *TO DO*
 

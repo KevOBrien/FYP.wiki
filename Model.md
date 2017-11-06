@@ -1,0 +1,11 @@
+### Contents
+- Scripting to OOP Format
+- Initialising the graph
+- Optimiser
+- Activation functions
+- Loss functions
+- Accuracy calculation
+- Multi-layer
+- Passing and resetting state between batches
+- Masking
+- Dropout

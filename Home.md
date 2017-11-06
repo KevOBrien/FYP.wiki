@@ -1,5 +1,15 @@
 ### Contents
 - [Theory](Theory#)
+  - [Neural Networks](Theory#neural-networks)
+  - [Backpropagation](Theory#backpropagation)
+  - [Recurrent Neural Networks](Theory#recurrent-neural-networks)
+  - [Unrolling a Recurrent Neural Network](Theory#unrolling-an-rnn)
+  - [LSTMs](Theory#lstms)
+    - [Resetting the State](Theory#restting-the-state)
+  - [TensorFlow](Theory#tensorflow)
+  - [Batching](Theory#batching)
+    - [Training, Validation, and Testing Sets](Theory#training-validation-and-testing-sets)
+
 - [Data](Data#)
 - [Model](Model#)
 - [Evaluation](Evaluation#)

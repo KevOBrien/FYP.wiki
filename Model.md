@@ -27,7 +27,7 @@ Each individual node/calculation of the graph is declared within a single privat
 
 Any public method of the class producing an output of the calculation of a node can then be called, such as `LSTM.getBacthAccuracy()`, which runs the private method `__getAccuracy()` within the TensorFlow session, thus producing output using the data of `batchDict`, rather than just a placeholder representation of the calculation. The public method `LSTM.processBatch()` runs the chosen optimizer to minimise the loss of the batch, and hence this calculation needs the entire graph to be initialised and run before itself can be executed. This method represents one full forward pass and backpropagation of the network and can repeatedly be run batch after batch on its own in order for the network to train, provded that a new batch is passed into the LSTM before each call. All other public methods just return the calculation made at some node existing at some point within the complete path of the graph. Intuitively, `setBatchDict` can be seen as the entry point to the graph, where data is passed into the placeholders needed for the calculations of all other nodes, and `processBatch` runs the `optimise` instance variable which in turns calls all other nodes to be executed sequentially all the way from the initial data placeholders.
 
-*ADD LINE BY LINE DESCRITIONS*
+*ADD LINE BY LINE DESCRIPTIONS*
 
 # Masking
 

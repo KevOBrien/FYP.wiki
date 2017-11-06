@@ -1,7 +1,8 @@
 ### Contents
 - [Creating the TensorFlow Graph in a Scritping Fashion](#creating-the-tensorflow-graph-in-a-scritping-fashion)
 - [Creating the TensorFlow Graph in an OOP Fashion](#creating-the-tensorflow-graph-in-an-oop-fashion)
-- [Initialising the Model](#initialising-the-model)
+  - [Initialising the Model](#initialising-the-model)
+  - [Executing the Model](#executing-the-model)
 
 # Creating the TensorFlow Graph in a Scripting Fashion
 

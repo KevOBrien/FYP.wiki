@@ -27,9 +27,25 @@ Each individual node/calculation of the graph is declared within a single privat
 
 Any public method of the class producing an output of the calculation of a node can then be called, such as `LSTM.getBacthAccuracy()`, which runs the private method `__getAccuracy()` within the TensorFlow session, thus producing output using the data of `batchDict`, rather than just a placeholder representation of the calculation. The public method `LSTM.processBatch()` runs the chosen optimizer to minimise the loss of the batch, and hence this calculation needs the entire graph to be initialised and run before itself can be executed. This method represents one full forward pass and backpropagation of the network and can repeatedly be run batch after batch on its own in order for the network to train, provded that a new batch is passed into the LSTM before each call. All other public methods just return the calculation made at some node existing at some point within the complete path of the graph. Intuitively, `setBatchDict` can be seen as the entry point to the graph, where data is passed into the placeholders needed for the calculations of all other nodes, and `processBatch` can be seen at the last node at the end of the graph as it runs the `optimise` instance variable which in turns calls all other nodes to be executed sequentially all the way from the initial data placeholders.
 
-*ADD LINE BY LINE DESCRIPTIONS*
+# Walkthrough of My LSTM Implementation
 
-# Masking
+## Constructor
+
+### Parameters:
+* `inputShape` is a list of dimensions corresponding to the sequence length x number of features for each batch.
+* `inputShape` is the same, but in this case a single output value is being predicted and so the dimensions are sequence length x 1.
+* `numLayers` is the number of hidden layers in the LSTM or sometimes referred to as the number of single LSTMs stacked together. A "single" LSTM refers to the input layer, a single layer, and the output layer, and so `numLayers = 2` would create a structure of input layer #1 -> hidden Layer #1 -> output Layer #1 (or input layer #2) -> hidden layer #2 -> output layer #2.
+* `numHidden` dictates the number of neurons or LSTM cells in a hidden layer. Each input time step has a weight going to each hidden cell. *(WRONG: ALL TIME STEPS SHARE THE SAME WEIGHT MATRIX)*
+* `learningRate` is the magnitude of steps taken during gradient descent used by the chosen optimiser.
+
+### Instance Variables:
+* `batchSize` needs to assigned for every batch through `setBatchDict()`. This is due to the possibility of varying batch sizes such as when the end of the dataset is reached and there is only a smaller number of IDs left to be passed into hte network than have been passed in for all previour batches, or if different batch sizes are chosen to be used during testing/predicting. TensorFlow itself is able to manage varying batch sizes by using the `None` value in the shapes of placeholders (these are then inferred at runtime within the TensorFlow session as each batch is fed in). However, the batch size is needed when setting [the state of the LSTM](Theory#state-of-an-lstm). Each cell of each layer for each batch has a value for its state, and so the batch size must be known to change these values - or reset them all to 0, in my case, as outlined below.
+* `inputs`, `labels` and `lengths` are the placeholders where each batch of inputs, labels and actual lengths (lengths of each sequence in the batch prior to padding) will be fed into.
+* `inputTensor` is just an expansion of the `inputs` Tensor of shape (batch size, sequence length, number of features) along the sequence length axis, thus giving a list of sequence length number of Tensors, each of shape (batch size, number of features). The reasoning behind this is that TensorFlow's `static_rnn` method needs to take in a list of tensors, not a sinlge list. Each of the sequence length elements/Tensors of this list can be seen as an individual time step in the Network's input. Since the inputs have been unstacked in this way, the rest of the network will work in this shape/format and so it will produce predictions of this shape. Thus, I also unstacked the labels in to the same shape so that they could be compared to the predictions more easily.
+* `weights` and `bias` *(EXPLAIN THEIR SHAPE PARAMETERS)*.
+* `masks` is created within the functions `__createMasks()`. It creates a list of shape (batch size, sequence length), where for each `inputs`/`labels`/`lengths` combination of the batch, a squence of sequence length elements is made, with the first `lengths` number of elements set to `1`, and the rest set to `0`. This is then expanded along the last dimension so that each `0` or `1` of these lists is now its own list of one element, thus `masks` is now of shape (batch size, sequence length, 1). The 1st and 2nd dimension are then transposed so as to match the format of the Network's outputs after the inputs were unstacked as previously explained. `masks` has a final shape of (sequence length, batch size, 1) and so can now be matrix multiplied with the putout predictions to prevent the padded elements from affecting the Network's learning.
+
+## Masking
 
 Masking is a technique used to exclude any padded zeros added to input or label seuqences when making predictions and calculating the error and accuracy of these predictions.
 

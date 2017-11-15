@@ -3,6 +3,8 @@
 - [Creating the TensorFlow Graph in an OOP Fashion](#creating-the-tensorflow-graph-in-an-oop-fashion)
   - [Initialising the Model](#initialising-the-model)
   - [Executing the Model](#executing-the-model)
+- [Walkthrough of My LSTM Implementation](#walkthrough-of-my-lstm-implementation)
+  - [Constructor Parameters](#constructor-parameters)
 
 # Creating the TensorFlow Graph in a Scripting Fashion
 
@@ -28,17 +30,15 @@ Any public method of the class producing an output of the calculation of a node 
 
 # Walkthrough of My LSTM Implementation
 
-## Constructor
-
-### Parameters:
+## Constructor Parameters:
 * `inputShape` is a list of dimensions of [sequence length, number of features] for each batch.
 * `inputShape` is the same, but in this case a single output value is being predicted and so the dimensions are [sequence length, 1].
 * `numLayers` is the number of hidden layers in the LSTM or sometimes referred to as the number of single LSTMs stacked together. A "single" LSTM refers to the input layer, a single layer, and the output layer, and so `numLayers = 2` would create a structure of input layer #1 -> hidden Layer #1 -> output Layer #1 (or input layer #2) -> hidden layer #2 -> output layer #2.
 * `numHidden` dictates the number of neurons or LSTM cells in a hidden layer. Each input time step has a weight going to each hidden cell. *(WRONG: ALL TIME STEPS SHARE THE SAME WEIGHT MATRIX)*
 * `learningRate` is the magnitude of steps taken during gradient descent used by the chosen optimiser.
 
-### Instance Variables:
-* `batchSize` needs to assigned for every batch through `setBatchDict()`. This is due to the possibility of varying batch sizes such as when the end of the dataset is reached and there is only a smaller number of IDs left to be passed into hte network than have been passed in for all previour batches, or if different batch sizes are chosen to be used during testing/predicting. TensorFlow itself is able to manage varying batch sizes by using the `None` value in the shapes of placeholders (these are then inferred at runtime within the TensorFlow session as each batch is fed in). However, the batch size is needed when setting [the state of the LSTM](Theory#state-of-an-lstm). Each cell of each layer for each batch has a value for its state, and so the batch size must be known to change these values - or reset them all to 0, in my case, as outlined below.
+## `batchSize`:
+needs to assigned for every batch through `setBatchDict()`. This is due to the possibility of varying batch sizes such as when the end of the dataset is reached and there is only a smaller number of IDs left to be passed into hte network than have been passed in for all previour batches, or if different batch sizes are chosen to be used during testing/predicting. TensorFlow itself is able to manage varying batch sizes by using the `None` value in the shapes of placeholders (these are then inferred at runtime within the TensorFlow session as each batch is fed in). However, the batch size is needed when setting [the state of the LSTM](Theory#state-of-an-lstm). Each cell of each layer for each batch has a value for its state, and so the batch size must be known to change these values - or reset them all to 0, in my case, as outlined below.
 * `inputs`, `labels` and `lengths` are the placeholders where each batch of inputs, labels and actual lengths (lengths of each sequence in the batch prior to padding) will be fed into.
 * `inputTensor` is just an expansion of the `inputs` Tensor of shape [batch size, sequence length, number of features] along the sequence length axis, thus giving a list of sequence length number of Tensors, each of shape [batch size, number of features]. The reasoning behind this is that TensorFlow's `static_rnn` method needs to take in a list of tensors, not a sinlge list. Each of the sequence length elements/Tensors of this list can be seen as an individual time step in the Network's input. Since the inputs have been unstacked in this way, the rest of the network will work in this shape/format and so it will produce predictions of this shape. Thus, I also unstacked the labels in to the same shape so that they could be compared to the predictions more easily.
 * `weights` and `bias` *(EXPLAIN THEIR SHAPE PARAMETERS)*.

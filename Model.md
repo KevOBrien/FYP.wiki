@@ -5,7 +5,20 @@
   - [Executing the Model](#executing-the-model)
 - [Walkthrough of My LSTM Implementation](#walkthrough-of-my-lstm-implementation)
   - [Constructor Parameters](#constructor-parameters)
-  - [`batchSize'](#batchsize)
+  - [batchSize](#batchsize)
+  - [inputs, labels and lengths](#inputs-labels-and-lengths)
+  - [inputTensor](#inputtensor)
+  - [weights and bias](#weights-and-bias)
+  - [masks](#masks)
+  - [layers](#layers)
+  - [optimiser](#optimiser)
+  - [batchDict](#batchdict)
+  - [outputs](#outputs)
+  - [state](#state)
+  - [predictions](#predictions)
+  - [loss](#loss)
+  - [accuracy](#accuracy)
+  - [optimise](#optimise)
  
 
 # Creating the TensorFlow Graph in a Scripting Fashion

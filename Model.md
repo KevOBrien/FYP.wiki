@@ -5,6 +5,8 @@
   - [Executing the Model](#executing-the-model)
 - [Walkthrough of My LSTM Implementation](#walkthrough-of-my-lstm-implementation)
   - [Constructor Parameters](#constructor-parameters)
+  - [`batchSize'](#batchsize)
+ 
 
 # Creating the TensorFlow Graph in a Scripting Fashion
 
@@ -40,7 +42,7 @@ Any public method of the class producing an output of the calculation of a node 
 ## `batchSize`:
 This must be assigned for every batch through `setBatchDict()`. This is due to the possibility of varying batch sizes such as when the end of the dataset is reached and there is only a smaller number of IDs left to be passed into hte network than have been passed in for all previour batches, or if different batch sizes are chosen to be used during testing/predicting. TensorFlow itself is able to manage varying batch sizes by using the `None` value in the shapes of placeholders (these are then inferred at runtime within the TensorFlow session as each batch is fed in). However, the batch size is needed when setting [the state of the LSTM](Theory#state-of-an-lstm). Each cell of each layer for each batch has a value for its state, and so the batch size must be known to change these values - or reset them all to 0, in my case, as outlined below.
 
-### `inputs`, `labels` and `lengths`:
+## `inputs`, `labels` and `lengths`:
 These are the placeholders where each batch of inputs, labels and actual lengths (lengths of each sequence in the batch prior to padding) will be fed into.
 
 ## `inputTensor`:

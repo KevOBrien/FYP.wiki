@@ -11,6 +11,7 @@
   - [Results of Sorting Algorithms](#results-of-sorting-algorithms)
   - [Batching Algorithm](#batching-algorithm)
   - [Padding](#padding)
+  - [Masking](#masking)
 
 # Raw Dataset
 
